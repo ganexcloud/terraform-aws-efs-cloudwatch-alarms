@@ -21,12 +21,6 @@ variable "statistic_period" {
   description = "The number of seconds that make each statistic period."
 }
 
-variable "anomaly_period" {
-  type        = string
-  default     = "600"
-  description = "The number of seconds that make each evaluation period for anomaly detection."
-}
-
 variable "sns_topic_arn" {
   description = "A list of ARNs (i.e. SNS Topic ARN) to notify on alerts"
   type        = list(string)
