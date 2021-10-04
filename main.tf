@@ -17,6 +17,7 @@ resource "aws_cloudwatch_metric_alarm" "burst_balance_too_low" {
   alarm_description   = "Average burst credit balance is low, a performance impact will occur within the hour."
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
+  tags                = var.tags
 
   dimensions = {
     FileSystemId = var.efs_id
@@ -35,6 +36,7 @@ resource "aws_cloudwatch_metric_alarm" "io_percentage_too_high" {
   alarm_description   = "I/O limit has been reached, consider using Max I/O performance mode."
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
+  tags                = var.tags
 
   dimensions = {
     FileSystemId = var.efs_id
@@ -49,6 +51,7 @@ resource "aws_cloudwatch_metric_alarm" "throughput_utilization" {
   alarm_description   = "Throughput Utilization is high."
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
+  tags                = var.tags
 
   metric_query {
     id         = "e1"

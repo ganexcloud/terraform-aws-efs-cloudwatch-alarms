@@ -25,3 +25,9 @@ variable "sns_topic_arn" {
   description = "A list of ARNs (i.e. SNS Topic ARN) to notify on alerts"
   type        = list(string)
 }
+
+variable "tags" {
+  description = "(Optional) A map of tags to assign to the all resources"
+  type        = map(string)
+  default     = {}
+}
