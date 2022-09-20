@@ -14,7 +14,7 @@ resource "aws_cloudwatch_metric_alarm" "burst_balance_too_low" {
   period              = var.statistic_period
   statistic           = "Average"
   threshold           = "100000000000"
-  alarm_description   = "Average burst credit balance is low, a performance impact will occur within the hour."
+  alarm_description   = "Average burst credit balance is low, a performance impact will occur within the hour. (${var.burst_balance_too_low-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
@@ -33,7 +33,7 @@ resource "aws_cloudwatch_metric_alarm" "io_percentage_too_high" {
   period              = var.statistic_period
   statistic           = "Maximum"
   threshold           = "90"
-  alarm_description   = "I/O limit has been reached, consider using Max I/O performance mode."
+  alarm_description   = "I/O limit has been reached, consider using Max I/O performance mode. (${var.io_percentage_too_high-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
@@ -48,7 +48,7 @@ resource "aws_cloudwatch_metric_alarm" "throughput_utilization" {
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = var.evaluation_period
   threshold           = "75"
-  alarm_description   = "Throughput Utilization is high."
+  alarm_description   = "Throughput Utilization is high. (${var.throughput_utilization-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags

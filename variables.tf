@@ -31,3 +31,21 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "burst_balance_too_low-priority" {
+  description = "Priority of alarm"
+  default     = "P2"
+  type        = string
+}
+
+variable "io_percentage_too_high-priority" {
+  description = "Priority of alarm"
+  default     = "P3"
+  type        = string
+}
+
+variable "throughput_utilization-priority" {
+  description = "Priority of alarm"
+  default     = "P2"
+  type        = string
+}
